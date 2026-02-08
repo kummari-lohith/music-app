@@ -70,3 +70,35 @@ if(searchInput) {
 document.querySelector('.install-app').addEventListener('click', () => {
     alert("This feature simulates a PWA installation prompt!");
 });
+
+// Mobile Menu Toggle
+const menuBtn = document.querySelector('.mobile-menu-btn');
+const sidebar = document.querySelector('.sidebar');
+
+// Create Overlay dynamically
+const overlay = document.createElement('div');
+overlay.className = 'sidebar-overlay';
+document.body.appendChild(overlay);
+
+if(menuBtn) {
+    menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+    });
+}
+
+// Close sidebar when clicking overlay
+overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+});
+
+// Close sidebar when clicking a link (mobile UX)
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+         if(window.innerWidth <= 768) {
+             sidebar.classList.remove('open');
+             overlay.classList.remove('active');
+         }
+    });
+});
